@@ -1,0 +1,1 @@
+Request by P4 for [3, 3, 0]: Denied: granting would leave an unsafe state; P4 must wait.

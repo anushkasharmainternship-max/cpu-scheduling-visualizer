@@ -1,0 +1,26 @@
+First Fit
+Process    Size  Block
+P1          212  Block 2 (500)
+P2          417  Block 5 (600)
+P3          112  Block 2 (500)
+P4          426  NOT ALLOCATED (must wait)
+Remaining holes: [100, 176, 200, 300, 183]
+Memory used = 741 of 1700 (43.6%)   Largest hole = 300   External fragmentation = 959
+
+Best Fit
+Process    Size  Block
+P1          212  Block 4 (300)
+P2          417  Block 2 (500)
+P3          112  Block 3 (200)
+P4          426  Block 5 (600)
+Remaining holes: [100, 83, 88, 88, 174]
+Memory used = 1167 of 1700 (68.6%)   Largest hole = 174   External fragmentation = 0
+
+Worst Fit
+Process    Size  Block
+P1          212  Block 5 (600)
+P2          417  Block 2 (500)
+P3          112  Block 5 (600)
+P4          426  NOT ALLOCATED (must wait)
+Remaining holes: [100, 83, 200, 300, 276]
+Memory used = 741 of 1700 (43.6%)   Largest hole = 300   External fragmentation = 959

@@ -5,9 +5,9 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from scheduler.algorithms import (IDLE, Process, fcfs, priority_np, priority_p,
+from osim.scheduling import (IDLE, Process, fcfs, priority_np, priority_p,
                                   round_robin, run_all, sjf, srtf)
-from scheduler.io_utils import InputError, validate
+from osim.validation import ValidationError as InputError, processes as validate
 
 TEXTBOOK = [Process("P1", 0, 8, 3), Process("P2", 1, 4, 1),
             Process("P3", 2, 9, 4), Process("P4", 3, 5, 2)]
@@ -99,8 +99,8 @@ def test_quantum_one():
 # ---- invalid input --------------------------------------------------------
 @pytest.mark.parametrize("rows, msg", [
     ([], "At least one"),
-    ([("P1", "-1", "3")], "Arrival"),
-    ([("P1", "0", "0")], "Burst"),
+    ([("P1", "-1", "3")], "arrival"),
+    ([("P1", "0", "0")], "burst"),
     ([("P1", "0", "abc")], "whole number"),
     ([("P1", "0", "2"), ("P1", "1", "2")], "duplicate"),
     ([("", "0", "2")], "empty"),

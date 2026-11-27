@@ -1,0 +1,29 @@
+======================================================================
+ STORAGE - DISK SCHEDULING
+======================================================================
+Requests: [98, 183, 37, 122, 14, 124, 65, 67]   Head: 53   Disk size: 200 cylinders   Direction: up
+
+FCFS    path: 53 -> 98 -> 183 -> 37 -> 122 -> 14 -> 124 -> 65 -> 67
+        total head movement = 640, average seek = 80.00 cylinders/request
+SSTF    path: 53 -> 65 -> 67 -> 37 -> 14 -> 98 -> 122 -> 124 -> 183
+        total head movement = 236, average seek = 29.50 cylinders/request
+SCAN    path: 53 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 199 -> 37 -> 14
+        total head movement = 331, average seek = 41.38 cylinders/request
+C-SCAN  path: 53 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 199 -> 0 -> 14 -> 37
+        total head movement = 382, average seek = 47.75 cylinders/request
+LOOK    path: 53 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 37 -> 14
+        total head movement = 299, average seek = 37.38 cylinders/request
+C-LOOK  path: 53 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 14 -> 37
+        total head movement = 322, average seek = 40.25 cylinders/request
+
+Algorithm   Total movement  Avg seek
+------------------------------------
+SSTF                   236     29.50
+LOOK                   299     37.38
+C-LOOK                 322     40.25
+SCAN                   331     41.38
+C-SCAN                 382     47.75
+FCFS                   640     80.00
+
+Observations:
+- Least head movement: SSTF (236 cylinders), 63% less than FCFS (640).

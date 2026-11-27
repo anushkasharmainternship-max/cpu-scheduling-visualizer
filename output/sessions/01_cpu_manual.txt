@@ -1,0 +1,182 @@
+==============================================================
+   OS RESOURCE MANAGEMENT SIMULATOR
+   CPU | Memory | Deadlock | Storage | Reporting
+==============================================================
+
+Current dataset: Textbook dataset (Silberschatz examples)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 1
+
+--- CPU scheduling - input ---
+  1. Use dataset: Textbook dataset (Silberschatz examples)
+  2. Enter processes manually
+  3. Load a CSV file
+Choose: 2
+Number of processes: abc
+  ! Number of processes must be a whole number, got 'abc'.
+Number of processes: 3
+P1 id [P1]: P1
+  P1 arrival time [0]: 0
+  P1 burst time: 5
+  P1 priority (lower = higher) [0]: 1
+P2 id [P2]: P2
+  P2 arrival time [0]: -2
+  P2 burst time: 3
+  P2 priority (lower = higher) [0]: 2
+  ! Process row 2 arrival time must be >= 0, got -2.
+P2 id [P2]: P2
+  P2 arrival time [0]: 1
+  P2 burst time: 3
+  P2 priority (lower = higher) [0]: 2
+P3 id [P3]: P1
+  P1 arrival time [0]: 2
+  P1 burst time: 4
+  P1 priority (lower = higher) [0]: 3
+  ! Process row 3: duplicate PID 'P1'.
+P3 id [P3]: P3
+  P3 arrival time [0]: 2
+  P3 burst time: 0
+  P3 priority (lower = higher) [0]: 3
+  ! Process row 3 burst time must be >= 1, got 0.
+P3 id [P3]: P3
+  P3 arrival time [0]: 2
+  P3 burst time: 4
+  P3 priority (lower = higher) [0]: 3
+Round Robin time quantum [2]: 0
+  ! Time quantum must be >= 1, got 0.
+Round Robin time quantum [2]: 2
+
+======================================================================
+ CPU SCHEDULING - FCFS
+======================================================================
+|    P1    |  P2  |   P3   |
+0          5      8       12
+
+PID      AT   BT   PR    CT   TAT    WT    RT
+---------------------------------------------
+P1        0    5    1     5     5     0     0
+P2        1    3    2     8     7     4     4
+P3        2    4    3    12    10     6     6
+---------------------------------------------
+Avg WT = 3.33   Avg TAT = 7.33   Avg RT = 3.33
+CPU utilization = 100.0%   Throughput = 0.250 proc/unit   Context switches = 2
+
+======================================================================
+ CPU SCHEDULING - SJF
+======================================================================
+|    P1    |  P2  |   P3   |
+0          5      8       12
+
+PID      AT   BT   PR    CT   TAT    WT    RT
+---------------------------------------------
+P1        0    5    1     5     5     0     0
+P2        1    3    2     8     7     4     4
+P3        2    4    3    12    10     6     6
+---------------------------------------------
+Avg WT = 3.33   Avg TAT = 7.33   Avg RT = 3.33
+CPU utilization = 100.0%   Throughput = 0.250 proc/unit   Context switches = 2
+
+======================================================================
+ CPU SCHEDULING - SRTF
+======================================================================
+| P1 |  P2  |   P1   |   P3   |
+0    1      4        8       12
+
+PID      AT   BT   PR    CT   TAT    WT    RT
+---------------------------------------------
+P1        0    5    1     8     8     3     0
+P2        1    3    2     4     3     0     0
+P3        2    4    3    12    10     6     6
+---------------------------------------------
+Avg WT = 3.00   Avg TAT = 7.00   Avg RT = 2.00
+CPU utilization = 100.0%   Throughput = 0.250 proc/unit   Context switches = 3
+
+======================================================================
+ CPU SCHEDULING - Priority
+======================================================================
+|    P1    |  P2  |   P3   |
+0          5      8       12
+
+PID      AT   BT   PR    CT   TAT    WT    RT
+---------------------------------------------
+P1        0    5    1     5     5     0     0
+P2        1    3    2     8     7     4     4
+P3        2    4    3    12    10     6     6
+---------------------------------------------
+Avg WT = 3.33   Avg TAT = 7.33   Avg RT = 3.33
+CPU utilization = 100.0%   Throughput = 0.250 proc/unit   Context switches = 2
+
+======================================================================
+ CPU SCHEDULING - Priority-P
+======================================================================
+|    P1    |  P2  |   P3   |
+0          5      8       12
+
+PID      AT   BT   PR    CT   TAT    WT    RT
+---------------------------------------------
+P1        0    5    1     5     5     0     0
+P2        1    3    2     8     7     4     4
+P3        2    4    3    12    10     6     6
+---------------------------------------------
+Avg WT = 3.33   Avg TAT = 7.33   Avg RT = 3.33
+CPU utilization = 100.0%   Throughput = 0.250 proc/unit   Context switches = 2
+
+======================================================================
+ CPU SCHEDULING - RR (q=2)
+======================================================================
+| P1 | P2 | P3 | P1 | P2 | P3 | P1 |
+0    2    4    6    8    9   11   12
+
+PID      AT   BT   PR    CT   TAT    WT    RT
+---------------------------------------------
+P1        0    5    1    12    12     7     0
+P2        1    3    2     9     8     5     1
+P3        2    4    3    11     9     5     2
+---------------------------------------------
+Avg WT = 5.67   Avg TAT = 9.67   Avg RT = 1.00
+CPU utilization = 100.0%   Throughput = 0.250 proc/unit   Context switches = 6
+
+======================================================================
+ CPU SCHEDULING - COMPARISON
+======================================================================
+Algorithm        Avg WT  Avg TAT   Avg RT   CPU %  Switches
+-----------------------------------------------------------
+FCFS               3.33     7.33     3.33   100.0         2
+SJF                3.33     7.33     3.33   100.0         2
+SRTF               3.00     7.00     2.00   100.0         3
+Priority           3.33     7.33     3.33   100.0         2
+Priority-P         3.33     7.33     3.33   100.0         2
+RR (q=2)           5.67     9.67     1.00   100.0         6
+
+Observations:
+- Lowest average waiting time: SRTF (3.00).
+- Lowest average response time: RR (q=2) (1.00).
+- Most context switches: RR (q=2) (6).
+- Longest single wait: P1 waits 7 units under RR (q=2) (starvation risk).
+
+(trace saved to output/traces/manual_cpu.txt)
+
+Current dataset: Textbook dataset (Silberschatz examples)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 0
+Goodbye.

@@ -1,0 +1,179 @@
+==============================================================
+   OS RESOURCE MANAGEMENT SIMULATOR
+   CPU | Memory | Deadlock | Storage | Reporting
+==============================================================
+
+Current dataset: Textbook dataset (Silberschatz examples)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 2
+
+--- Memory management ---
+  1. Page replacement (FIFO, LRU, Optimal)
+  2. Contiguous allocation (First, Best, Worst Fit)
+Choose: 1
+
+--- Input ---
+  1. Use dataset: Textbook dataset (Silberschatz examples)
+  2. Enter manually
+Choose: 2
+Reference string (e.g. 7 0 1 2 0 3): 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1
+Number of frames [3]: x
+  ! Number of frames must be a whole number, got 'x'.
+Number of frames [3]: 3
+
+Reference string: 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1
+
+FIFO with 3 frames
+ Ref | F1  F2  F3  | Result   | Replaced
+   7 | 7   -   -   | FAULT    | 
+   0 | 7   0   -   | FAULT    | 
+   1 | 7   0   1   | FAULT    | 
+   2 | 2   0   1   | FAULT    | 7
+   0 | 2   0   1   | HIT      | 
+   3 | 2   3   1   | FAULT    | 0
+   0 | 2   3   0   | FAULT    | 1
+   4 | 4   3   0   | FAULT    | 2
+   2 | 4   2   0   | FAULT    | 3
+   3 | 4   2   3   | FAULT    | 0
+   0 | 0   2   3   | FAULT    | 4
+   3 | 0   2   3   | HIT      | 
+   2 | 0   2   3   | HIT      | 
+   1 | 0   1   3   | FAULT    | 2
+   2 | 0   1   2   | FAULT    | 3
+   0 | 0   1   2   | HIT      | 
+   1 | 0   1   2   | HIT      | 
+   7 | 7   1   2   | FAULT    | 0
+   0 | 7   0   2   | FAULT    | 1
+   1 | 7   0   1   | FAULT    | 2
+Faults = 15  Hits = 5  Fault ratio = 75.00%  Hit ratio = 25.00%
+
+LRU with 3 frames
+ Ref | F1  F2  F3  | Result   | Replaced
+   7 | 7   -   -   | FAULT    | 
+   0 | 7   0   -   | FAULT    | 
+   1 | 7   0   1   | FAULT    | 
+   2 | 2   0   1   | FAULT    | 7
+   0 | 2   0   1   | HIT      | 
+   3 | 2   0   3   | FAULT    | 1
+   0 | 2   0   3   | HIT      | 
+   4 | 4   0   3   | FAULT    | 2
+   2 | 4   0   2   | FAULT    | 3
+   3 | 4   3   2   | FAULT    | 0
+   0 | 0   3   2   | FAULT    | 4
+   3 | 0   3   2   | HIT      | 
+   2 | 0   3   2   | HIT      | 
+   1 | 1   3   2   | FAULT    | 0
+   2 | 1   3   2   | HIT      | 
+   0 | 1   0   2   | FAULT    | 3
+   1 | 1   0   2   | HIT      | 
+   7 | 1   0   7   | FAULT    | 2
+   0 | 1   0   7   | HIT      | 
+   1 | 1   0   7   | HIT      | 
+Faults = 12  Hits = 8  Fault ratio = 60.00%  Hit ratio = 40.00%
+
+Optimal with 3 frames
+ Ref | F1  F2  F3  | Result   | Replaced
+   7 | 7   -   -   | FAULT    | 
+   0 | 7   0   -   | FAULT    | 
+   1 | 7   0   1   | FAULT    | 
+   2 | 2   0   1   | FAULT    | 7
+   0 | 2   0   1   | HIT      | 
+   3 | 2   0   3   | FAULT    | 1
+   0 | 2   0   3   | HIT      | 
+   4 | 2   4   3   | FAULT    | 0
+   2 | 2   4   3   | HIT      | 
+   3 | 2   4   3   | HIT      | 
+   0 | 2   0   3   | FAULT    | 4
+   3 | 2   0   3   | HIT      | 
+   2 | 2   0   3   | HIT      | 
+   1 | 2   0   1   | FAULT    | 3
+   2 | 2   0   1   | HIT      | 
+   0 | 2   0   1   | HIT      | 
+   1 | 2   0   1   | HIT      | 
+   7 | 7   0   1   | FAULT    | 2
+   0 | 7   0   1   | HIT      | 
+   1 | 7   0   1   | HIT      | 
+Faults = 9  Hits = 11  Fault ratio = 45.00%  Hit ratio = 55.00%
+
+FIFO faults for 1..6 frames: [20, 15, 15, 10, 9, 6]
+Belady's anomaly: not observed
+
+(trace saved to output/traces/manual_paging.txt)
+
+Current dataset: Textbook dataset (Silberschatz examples)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 2
+
+--- Memory management ---
+  1. Page replacement (FIFO, LRU, Optimal)
+  2. Contiguous allocation (First, Best, Worst Fit)
+Choose: 2
+
+--- Input ---
+  1. Use dataset: Textbook dataset (Silberschatz examples)
+  2. Enter manually
+Choose: 1
+
+First Fit
+Process    Size  Block
+P1          212  Block 2 (500)
+P2          417  Block 5 (600)
+P3          112  Block 2 (500)
+P4          426  NOT ALLOCATED (must wait)
+Remaining holes: [100, 176, 200, 300, 183]
+Memory used = 741 of 1700 (43.6%)   Largest hole = 300   External fragmentation = 959
+
+Best Fit
+Process    Size  Block
+P1          212  Block 4 (300)
+P2          417  Block 2 (500)
+P3          112  Block 3 (200)
+P4          426  Block 5 (600)
+Remaining holes: [100, 83, 88, 88, 174]
+Memory used = 1167 of 1700 (68.6%)   Largest hole = 174   External fragmentation = 0
+
+Worst Fit
+Process    Size  Block
+P1          212  Block 5 (600)
+P2          417  Block 2 (500)
+P3          112  Block 5 (600)
+P4          426  NOT ALLOCATED (must wait)
+Remaining holes: [100, 83, 200, 300, 276]
+Memory used = 741 of 1700 (43.6%)   Largest hole = 300   External fragmentation = 959
+
+(trace saved to output/traces/manual_allocation.txt)
+
+Current dataset: Textbook dataset (Silberschatz examples)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 0
+Goodbye.

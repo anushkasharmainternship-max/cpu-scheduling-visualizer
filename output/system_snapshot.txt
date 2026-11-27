@@ -1,0 +1,30 @@
+System snapshot taken 2026-11-28 01:32:54
+
+==== Kernel / host ====
+Linux 6.18.44-fc-v880 x86_64
+
+==== CPU ====
+Logical CPUs: 2
+Load average (1/5/15 min): 0.28 0.07 0.02
+
+==== Memory (MB) ====
+               total        used        free      shared  buff/cache   available
+Mem:            8023         511        7373          12         356        7512
+Swap:              0           0           0
+
+==== Disk usage ====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda        252G   13G   30G  29% /
+
+==== Top 5 processes by CPU ====
+  PID COMMAND         %CPU %MEM STAT
+  397 python3         97.8  1.4 S
+  127 claude           1.2  2.5 Sl
+    1 process_api      0.0  0.0 SLl
+  137 bash             0.0  0.0 S
+   90 environment-man  0.0  0.4 Sl
+
+==== Process states (count) ====
+Idle             34
+Running          1
+Sleeping         36

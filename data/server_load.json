@@ -1,0 +1,32 @@
+{
+  "name": "Server load dataset (mixed short and long jobs, CPU idle gap, deadlock)",
+  "cpu": {
+    "quantum": 3,
+    "processes": [
+      {"pid": "WEB1", "arrival": 0, "burst": 3, "priority": 2},
+      {"pid": "DB",   "arrival": 1, "burst": 12, "priority": 1},
+      {"pid": "WEB2", "arrival": 2, "burst": 2, "priority": 2},
+      {"pid": "BKUP", "arrival": 3, "burst": 15, "priority": 5},
+      {"pid": "WEB3", "arrival": 5, "burst": 1, "priority": 2},
+      {"pid": "LOG",  "arrival": 38, "burst": 4, "priority": 4}
+    ]
+  },
+  "memory": {
+    "reference_string": [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5],
+    "frames": 3,
+    "blocks": [300, 150, 600, 250, 120, 400],
+    "process_sizes": [280, 110, 520, 90, 360, 240]
+  },
+  "deadlock": {
+    "available": [0, 0, 0],
+    "max": [[1, 1, 1], [4, 0, 2], [3, 0, 4], [3, 1, 1], [0, 0, 4]],
+    "allocation": [[0, 1, 0], [2, 0, 0], [3, 0, 3], [2, 1, 1], [0, 0, 2]],
+    "request": [[0, 0, 0], [2, 0, 2], [0, 0, 1], [1, 0, 0], [0, 0, 2]]
+  },
+  "disk": {
+    "requests": [176, 79, 34, 60, 92, 11, 41, 114],
+    "head": 50,
+    "size": 200,
+    "direction": "down"
+  }
+}

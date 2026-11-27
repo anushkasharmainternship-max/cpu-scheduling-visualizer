@@ -1,0 +1,168 @@
+==============================================================
+   OS RESOURCE MANAGEMENT SIMULATOR
+   CPU | Memory | Deadlock | Storage | Reporting
+==============================================================
+
+Current dataset: Textbook dataset (Silberschatz examples)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 7
+Dataset JSON path [data/server_load.json]: data/missing.json
+  ! File not found: data/missing.json
+Dataset JSON path [data/server_load.json]: data/server_load.json
+Loaded: Server load dataset (mixed short and long jobs, CPU idle gap, deadlock)
+
+Current dataset: Server load dataset (mixed short and long jobs, CPU idle gap, deadlock)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 5
+
+=== Integrated analysis: Server load dataset (mixed short and long jobs, CPU idle gap, deadlock) ===
+
+[CPU]
+  - Lowest average waiting time: SJF (3.50).
+  - Lowest average response time: RR (q=3) (2.83).
+  - Most context switches: RR (q=3) (11).
+  - Longest single wait: WEB3 waits 27 units under FCFS (starvation risk).
+
+[MEMORY]
+  - Fewest page faults: Optimal (7); among practical algorithms FIFO (9).
+  - Best allocation: Best Fit placed 6/6 processes (87.9% memory used).
+  - First Fit: external fragmentation - 460 units free in total but largest hole is only 160.
+  - Worst Fit: external fragmentation - 1100 units free in total but largest hole is only 290.
+  - FIFO shows Belady's anomaly: more frames gave more faults at 4 frames.
+
+[DEADLOCK]
+  - The state is unsafe; P0, P1, P2, P3, P4 cannot be guaranteed to finish.
+  - Detection found a deadlock among P1, P2, P3, P4; aborting P2 resolves it.
+
+[DISK]
+  - Least head movement: SSTF (204 cylinders), 60% less than FCFS (510).
+
+Files written:
+  output/traces/server_load_dataset_cpu.txt
+  output/traces/server_load_dataset_memory.txt
+  output/traces/server_load_dataset_deadlock.txt
+  output/traces/server_load_dataset_disk.txt
+  output/charts/server_load_dataset_cpu_gantt.png
+  output/charts/server_load_dataset_cpu_comparison.png
+  output/charts/server_load_dataset_page_faults.png
+  output/charts/server_load_dataset_allocation.png
+  output/charts/server_load_dataset_disk_movement.png
+  output/charts/server_load_dataset_disk_comparison.png
+  output/server_load_dataset_summary.md
+
+Current dataset: Server load dataset (mixed short and long jobs, CPU idle gap, deadlock)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 6
+System snapshot taken 2026-11-28 01:32:54
+
+==== Kernel / host ====
+Linux 6.18.44-fc-v880 x86_64
+
+==== CPU ====
+Logical CPUs: 2
+Load average (1/5/15 min): 0.28 0.07 0.02
+
+==== Memory (MB) ====
+               total        used        free      shared  buff/cache   available
+Mem:            8023         511        7373          12         356        7512
+Swap:              0           0           0
+
+==== Disk usage ====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda        252G   13G   30G  29% /
+
+==== Top 5 processes by CPU ====
+  PID COMMAND         %CPU %MEM STAT
+  397 python3         97.8  1.4 S
+  127 claude           1.2  2.5 Sl
+    1 process_api      0.0  0.0 SLl
+  137 bash             0.0  0.0 S
+   90 environment-man  0.0  0.4 Sl
+
+==== Process states (count) ====
+Idle             34
+Running          1
+Sleeping         36
+
+
+Current dataset: Server load dataset (mixed short and long jobs, CPU idle gap, deadlock)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 8
+
+Last 20 log entries (logs/activity.log):
+2026-11-28 01:32:52 | INFO    | Resource request P4 [3, 3, 0] -> not granted
+2026-11-28 01:32:52 | INFO    | Trace saved: output/traces/manual_deadlock.txt
+2026-11-28 01:32:52 | INFO    | Session ended
+2026-11-28 01:32:52 | INFO    | Session started with dataset data/textbook.json
+2026-11-28 01:32:52 | INFO    | Menu option 4 selected
+2026-11-28 01:32:52 | WARNING | Invalid input for 'Requests (e.g. 98 183 37 122)': Disk requests value #4 must be <= 199, got 250.
+2026-11-28 01:32:52 | WARNING | Invalid input for 'Direction (up/down)': Direction must be 'up' or 'down'.
+2026-11-28 01:32:52 | INFO    | Disk scheduling run: 8 requests, head 53
+2026-11-28 01:32:52 | INFO    | Trace saved: output/traces/manual_disk.txt
+2026-11-28 01:32:52 | INFO    | Session ended
+2026-11-28 01:32:52 | INFO    | Session started with dataset data/textbook.json
+2026-11-28 01:32:52 | INFO    | Menu option 7 selected
+2026-11-28 01:32:52 | WARNING | Invalid input for 'Dataset JSON path': File not found: data/missing.json
+2026-11-28 01:32:52 | INFO    | Dataset loaded: Server load dataset (mixed short and long jobs, CPU idle gap, deadlock)
+2026-11-28 01:32:52 | INFO    | Menu option 5 selected
+2026-11-28 01:32:52 | INFO    | Full analysis started: Server load dataset (mixed short and long jobs, CPU idle gap, deadlock)
+2026-11-28 01:32:54 | INFO    | Full analysis finished: 11 files written
+2026-11-28 01:32:54 | INFO    | Menu option 6 selected
+2026-11-28 01:32:54 | INFO    | Bash system snapshot run (exit 0)
+2026-11-28 01:32:54 | INFO    | Menu option 8 selected
+
+
+Current dataset: Server load dataset (mixed short and long jobs, CPU idle gap, deadlock)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 0
+Goodbye.

@@ -1,0 +1,70 @@
+2026-11-28 01:32:49 | INFO    | Demo mode: data/textbook.json
+2026-11-28 01:32:49 | INFO    | Full analysis started: Textbook dataset (Silberschatz examples)
+2026-11-28 01:32:49 | INFO    | Full analysis finished: 5 files written
+2026-11-28 01:32:49 | INFO    | Demo mode: data/invalid_workload.json
+2026-11-28 01:32:49 | ERROR   | Rejected input: Number of frames must be >= 1, got 0.
+2026-11-28 01:32:49 | INFO    | Session started with dataset data/textbook.json
+2026-11-28 01:32:49 | INFO    | Menu option 4 selected
+2026-11-28 01:32:49 | INFO    | Disk scheduling run: 8 requests, head 53
+2026-11-28 01:32:49 | INFO    | Trace saved: output/traces/manual_disk.txt
+2026-11-28 01:32:49 | INFO    | Session ended
+2026-11-28 01:32:49 | INFO    | Session started with dataset data/textbook.json
+2026-11-28 01:32:49 | INFO    | Menu option 1 selected
+2026-11-28 01:32:49 | INFO    | Session interrupted by user
+2026-11-28 01:32:49 | INFO    | Demo mode: data/textbook.json
+2026-11-28 01:32:49 | INFO    | Full analysis started: Textbook dataset (Silberschatz examples)
+2026-11-28 01:32:50 | INFO    | Full analysis finished: 11 files written
+2026-11-28 01:32:50 | INFO    | Demo mode: data/server_load.json
+2026-11-28 01:32:50 | INFO    | Full analysis started: Server load dataset (mixed short and long jobs, CPU idle gap, deadlock)
+2026-11-28 01:32:52 | INFO    | Full analysis finished: 11 files written
+2026-11-28 01:32:52 | INFO    | Demo mode: data/invalid_workload.json
+2026-11-28 01:32:52 | ERROR   | Rejected input: Number of frames must be >= 1, got 0.
+2026-11-28 01:32:52 | INFO    | Session started with dataset data/textbook.json
+2026-11-28 01:32:52 | INFO    | Menu option 1 selected
+2026-11-28 01:32:52 | WARNING | Invalid input for 'Number of processes': Number of processes must be a whole number, got 'abc'.
+2026-11-28 01:32:52 | WARNING | Invalid process row: Process row 2 arrival time must be >= 0, got -2.
+2026-11-28 01:32:52 | WARNING | Invalid process row: Process row 3: duplicate PID 'P1'.
+2026-11-28 01:32:52 | WARNING | Invalid process row: Process row 3 burst time must be >= 1, got 0.
+2026-11-28 01:32:52 | WARNING | Invalid input for 'Round Robin time quantum': Time quantum must be >= 1, got 0.
+2026-11-28 01:32:52 | INFO    | CPU scheduling run: 3 processes, quantum 2
+2026-11-28 01:32:52 | INFO    | Trace saved: output/traces/manual_cpu.txt
+2026-11-28 01:32:52 | INFO    | Session ended
+2026-11-28 01:32:52 | INFO    | Session started with dataset data/textbook.json
+2026-11-28 01:32:52 | INFO    | Menu option 2 selected
+2026-11-28 01:32:52 | WARNING | Invalid input for 'Number of frames': Number of frames must be a whole number, got 'x'.
+2026-11-28 01:32:52 | INFO    | Page replacement run: 20 references, 3 frames
+2026-11-28 01:32:52 | INFO    | Trace saved: output/traces/manual_paging.txt
+2026-11-28 01:32:52 | INFO    | Menu option 2 selected
+2026-11-28 01:32:52 | INFO    | Allocation run: 5 blocks, 4 processes
+2026-11-28 01:32:52 | INFO    | Trace saved: output/traces/manual_allocation.txt
+2026-11-28 01:32:52 | INFO    | Session ended
+2026-11-28 01:32:52 | INFO    | Session started with dataset data/textbook.json
+2026-11-28 01:32:52 | INFO    | Menu option 3 selected
+2026-11-28 01:32:52 | INFO    | Banker's safety/detection run on 5 processes
+2026-11-28 01:32:52 | INFO    | Trace saved: output/traces/manual_deadlock.txt
+2026-11-28 01:32:52 | INFO    | Menu option 3 selected
+2026-11-28 01:32:52 | WARNING | Invalid input for 'Request (3 values)': Request needs exactly 3 values, got 2.
+2026-11-28 01:32:52 | INFO    | Resource request P1 [1, 0, 2] -> granted
+2026-11-28 01:32:52 | INFO    | Trace saved: output/traces/manual_deadlock.txt
+2026-11-28 01:32:52 | INFO    | Menu option 3 selected
+2026-11-28 01:32:52 | INFO    | Resource request P4 [3, 3, 0] -> not granted
+2026-11-28 01:32:52 | INFO    | Trace saved: output/traces/manual_deadlock.txt
+2026-11-28 01:32:52 | INFO    | Session ended
+2026-11-28 01:32:52 | INFO    | Session started with dataset data/textbook.json
+2026-11-28 01:32:52 | INFO    | Menu option 4 selected
+2026-11-28 01:32:52 | WARNING | Invalid input for 'Requests (e.g. 98 183 37 122)': Disk requests value #4 must be <= 199, got 250.
+2026-11-28 01:32:52 | WARNING | Invalid input for 'Direction (up/down)': Direction must be 'up' or 'down'.
+2026-11-28 01:32:52 | INFO    | Disk scheduling run: 8 requests, head 53
+2026-11-28 01:32:52 | INFO    | Trace saved: output/traces/manual_disk.txt
+2026-11-28 01:32:52 | INFO    | Session ended
+2026-11-28 01:32:52 | INFO    | Session started with dataset data/textbook.json
+2026-11-28 01:32:52 | INFO    | Menu option 7 selected
+2026-11-28 01:32:52 | WARNING | Invalid input for 'Dataset JSON path': File not found: data/missing.json
+2026-11-28 01:32:52 | INFO    | Dataset loaded: Server load dataset (mixed short and long jobs, CPU idle gap, deadlock)
+2026-11-28 01:32:52 | INFO    | Menu option 5 selected
+2026-11-28 01:32:52 | INFO    | Full analysis started: Server load dataset (mixed short and long jobs, CPU idle gap, deadlock)
+2026-11-28 01:32:54 | INFO    | Full analysis finished: 11 files written
+2026-11-28 01:32:54 | INFO    | Menu option 6 selected
+2026-11-28 01:32:54 | INFO    | Bash system snapshot run (exit 0)
+2026-11-28 01:32:54 | INFO    | Menu option 8 selected
+2026-11-28 01:32:54 | INFO    | Session ended

@@ -1,0 +1,139 @@
+==============================================================
+   OS RESOURCE MANAGEMENT SIMULATOR
+   CPU | Memory | Deadlock | Storage | Reporting
+==============================================================
+
+Current dataset: Textbook dataset (Silberschatz examples)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 3
+
+--- Deadlock - input ---
+  1. Use dataset: Textbook dataset (Silberschatz examples)
+  2. Enter manually
+Choose: 1
+
+--- Deadlock ---
+  1. Safety check + detection (full trace)
+  2. Resource request by a process
+Choose: 1
+
+======================================================================
+ DEADLOCK - BANKER'S ALGORITHM
+======================================================================
+Available: (3, 3, 2)
+Proc  Allocation      Max             Need            
+P0    (0, 1, 0)       (7, 5, 3)       (7, 4, 3)       
+P1    (2, 0, 0)       (3, 2, 2)       (1, 2, 2)       
+P2    (3, 0, 2)       (9, 0, 2)       (6, 0, 0)       
+P3    (2, 1, 1)       (2, 2, 2)       (0, 1, 1)       
+P4    (0, 0, 2)       (4, 3, 3)       (4, 3, 1)       
+
+Safety algorithm trace:
+  Need P1 (1, 2, 2) <= Work (3, 3, 2) -> P1 finishes, Work = (5, 3, 2)
+  Need P3 (0, 1, 1) <= Work (5, 3, 2) -> P3 finishes, Work = (7, 4, 3)
+  Need P4 (4, 3, 1) <= Work (7, 4, 3) -> P4 finishes, Work = (7, 4, 5)
+  Need P0 (7, 4, 3) <= Work (7, 4, 5) -> P0 finishes, Work = (7, 5, 5)
+  Need P2 (6, 0, 0) <= Work (7, 5, 5) -> P2 finishes, Work = (10, 5, 7)
+Result: SAFE state. Safe sequence: P1 -> P3 -> P4 -> P0 -> P2
+
+Deadlock detection (current requests):
+Proc  Allocation      Request         
+P0    (0, 1, 0)       (0, 0, 0)       
+P1    (2, 0, 0)       (2, 0, 2)       
+P2    (3, 0, 2)       (0, 0, 0)       
+P3    (2, 1, 1)       (1, 0, 0)       
+P4    (0, 0, 2)       (0, 0, 2)       
+Result: NO deadlock. Completion order: P0 -> P1 -> P2 -> P3 -> P4
+
+Observations:
+- The state is safe; safe sequence P1 -> P3 -> P4 -> P0 -> P2.
+- Detection found no deadlock with the current requests.
+
+(trace saved to output/traces/manual_deadlock.txt)
+
+Current dataset: Textbook dataset (Silberschatz examples)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 3
+
+--- Deadlock - input ---
+  1. Use dataset: Textbook dataset (Silberschatz examples)
+  2. Enter manually
+Choose: 1
+
+--- Deadlock ---
+  1. Safety check + detection (full trace)
+  2. Resource request by a process
+Choose: 2
+Process number (0-4): 1
+Request (3 values): 1 0
+  ! Request needs exactly 3 values, got 2.
+Request (3 values): 1 0 2
+
+Request by P1 for [1, 0, 2]: Granted: new state is safe (P1 -> P3 -> P4 -> P0 -> P2).
+
+(trace saved to output/traces/manual_deadlock.txt)
+
+Current dataset: Textbook dataset (Silberschatz examples)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 3
+
+--- Deadlock - input ---
+  1. Use dataset: Textbook dataset (Silberschatz examples)
+  2. Enter manually
+Choose: 1
+
+--- Deadlock ---
+  1. Safety check + detection (full trace)
+  2. Resource request by a process
+Choose: 2
+Process number (0-4): 4
+Request (3 values): 3 3 0
+
+Request by P4 for [3, 3, 0]: Denied: granting would leave an unsafe state; P4 must wait.
+
+(trace saved to output/traces/manual_deadlock.txt)
+
+Current dataset: Textbook dataset (Silberschatz examples)
+
+--- Main menu ---
+  1. CPU scheduling
+  2. Memory management
+  3. Deadlock (Banker's algorithm)
+  4. Storage - disk scheduling
+  5. Run ALL modules on the current dataset (tables, charts, report)
+  6. Live Linux system snapshot (Bash)
+  7. Load another dataset
+  8. View activity log
+  0. Exit
+Choose: 0
+Goodbye.

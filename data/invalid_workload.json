@@ -1,0 +1,1 @@
+{"name":"broken","cpu":{"processes":[{"pid":"A","arrival":0,"burst":3}]},"memory":{"reference_string":[1,2],"frames":0,"blocks":[10],"process_sizes":[5]}}
