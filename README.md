@@ -118,9 +118,7 @@ context switches.
 - Context-switch overhead as an input parameter
 - Multiprocessor scheduling
 
-## Team
-| Member | Role |
-|---|---|
-| _Name 1_ | Algorithms (`algorithms.py`) |
-| _Name 2_ | Input validation & testing (`io_utils.py`, `tests/`) |
-| _Name 3_ | Visualization & report (`report.py`, README) |
+## Author
+**Anushka Sharma**, B.Tech CSE (Cyber Security)
+
+Individual project: design, implementation, testing, visualization and documentation.
